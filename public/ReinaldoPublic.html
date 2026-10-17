@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reinaldo Hernández Sánchez - Automatización de Procesos con IA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1e2530;
+    line-height: 1.6;
+    background-color: #ffffff;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #0e7490);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+  }
+  header h1 { font-size: 2.3em; margin-bottom: 10px; }
+  header p { font-size: 1.1em; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+  section {
+    padding: 55px 10%;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  section:nth-of-type(odd) { background-color: #f1f5f9; }
+  h2 {
+    color: #0e7490;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    border-left: 5px solid #0f172a;
+    padding-left: 12px;
+  }
+  .contenido { display: flex; gap: 30px; flex-wrap: wrap; align-items: center; }
+  .texto { flex: 1; min-width: 280px; }
+  img.local {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 4px solid #0e7490;
+  }
+  img.remota {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  }
+  ul.casos, ul.skills { list-style: none; margin-top: 15px; }
+  ul.casos li {
+    background: white;
+    border-left: 4px solid #0e7490;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  ul.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  ul.skills li {
+    background: #cffafe;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9em;
+  }
+  .btn {
+    display: inline-block;
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    margin: 8px 8px 0 0;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #0e7490; }
+  .btn.outline {
+    background: transparent;
+    border: 2px solid #0f172a;
+    color: #0f172a;
+  }
+  footer {
+    text-align: center;
+    padding: 25px;
+    background: #0f172a;
+    color: white;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Automatización de Procesos con IA</h1>
+  <p>Por Reinaldo Hernández Sánchez — Ingeniería de Telecomunicación, especialidad Telemática (ULPGC)</p>
+</header>
+
+<section>
+  <h2>¿Qué es la automatización de procesos con IA?</h2>
+  <div class="contenido">
+    <img class="local" src="images/reinaldo.jpeg" alt="Foto de Reinaldo">
+    <div class="texto">
+      <p>La automatización de procesos con inteligencia artificial combina la automatización tradicional de tareas repetitivas (RPA) con modelos de IA capaces de tomar decisiones, interpretar lenguaje natural y adaptarse a situaciones cambiantes.</p>
+      <p>A diferencia de la automatización clásica basada en reglas fijas, estos sistemas pueden leer documentos, clasificar información, generar respuestas y ejecutar flujos de trabajo completos con mínima intervención humana.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Casos de uso habituales</h2>
+  <ul class="casos">
+    <li><strong>Atención al cliente:</strong> chatbots y asistentes que resuelven consultas y escalan casos complejos automáticamente.</li>
+    <li><strong>Gestión documental:</strong> extracción y clasificación automática de datos de facturas, contratos o formularios.</li>
+    <li><strong>Flujos de trabajo internos:</strong> aprobaciones, notificaciones y tareas administrativas encadenadas sin intervención manual.</li>
+    <li><strong>Monitorización de redes y sistemas:</strong> detección de anomalías y respuesta automática ante incidencias.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Herramientas y tecnologías</h2>
+  <div class="contenido">
+    <div class="texto">
+      <p>Algunas de las tecnologías más usadas en este campo:</p>
+      <ul class="skills">
+        <li>RPA (UiPath, Automation Anywhere)</li>
+        <li>Modelos de lenguaje (LLMs)</li>
+        <li>Orquestadores de flujos (n8n, Zapier)</li>
+        <li>APIs y webhooks</li>
+        <li>Python / PHP para integración</li>
+      </ul>
+      <button class="btn" onclick="alert('La automatización con IA está transformando cómo trabajamos.')">Saber más</button>
+    </div>
+    <img class="remota" src="https://picsum.photos/seed/automatizacion/420/300" alt="Imagen ilustrativa de automatización">
+  </div>
+</section>
+
+<section>
+  <h2>Contacto y enlaces</h2>
+  <p>Si te interesa este tema o quieres saber más sobre mi trabajo, aquí tienes algunos enlaces:</p>
+  <a class="btn" href="https://www.ulpgc.es" target="_blank">ULPGC</a>
+  <a class="btn outline" href="https://github.com/" target="_blank">GitHub</a>
+  <a class="btn outline" href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+</section>
+
+<footer>
+  &copy; 2026 Reinaldo Hernández Sánchez — Práctica 1, Programación Web (43742)
+</footer>
+
+</body>
+</html>

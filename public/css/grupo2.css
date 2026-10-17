@@ -1,0 +1,504 @@
+﻿/* ==========================================================================
+   HOJA DE ESTILOS DE GRUPO: grupo2.css
+   Asignatura: Programación Web (43742) - ULPGC
+   ========================================================================== */
+
+/* ==========================================================================
+   1. RESET Y ESTILOS GENERALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+    background-color: #f8fafc;
+    line-height: 1.6;
+}
+
+/* TIPOGRAFIA Y FUENTES GENERALES EN HEADING (H1, H2, H3) */
+h1, h2, h3 {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1a3b5c;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.1; }
+h2 { font-size: 2.2rem; font-weight: 700; }
+h3 { font-size: 1.6rem; font-weight: 600; color: #2b7a9e; }
+
+/* HIPERENLACES GENERALES */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: #1d4ed8;
+}
+
+/* ==========================================================================
+   ESTILOS DEL HEADER Y NAVEGACION
+   ========================================================================== */
+header {
+    background-color: #2b7a9e;
+    width: 100%;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+/* MENU DE NAVEGACION (CAMBIO DE FONDO AL PASAR EL RATON - EXIGIDO EN BLOQUE 2) */
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+header nav ul li a {
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* REQUISITO CUMPLIDO: Cambia el color de fondo al pasar el raton */
+header nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   FORMATO DE BOTONES
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff !important;
+    padding: 0.85rem 2rem;
+    border-radius: 25px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+    border-color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+/* ==========================================================================
+   SECCION 1: HERO / PORTADA (primera seccion)
+   ========================================================================== */
+#hero {
+    background-color: #f4f8fb;
+    padding: 3rem 2rem;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+}
+
+.grid-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 3rem;
+}
+
+.texto-hero {
+    flex: 1;
+    max-width: 520px;
+}
+
+.texto-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #164e63;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.texto-hero .subtitulo {
+    font-size: 1.25rem;
+    color: #475569;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+/* Imagen del Hero */
+.imagen-hero {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-hero img {
+    width: auto;
+    max-width: 100%;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 12px 28px rgba(0, 0, 0, 0.15));
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE SECCIONES GENERALES
+   ========================================================================== */
+section {
+    padding: 4rem 1.5rem;
+}
+
+.contenido-seccion {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contenido-seccion h2 {
+    font-size: 2.25rem;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+}
+
+.contenido-seccion p {
+    font-size: 1.1rem;
+    color: #334155;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+}
+
+/* Tarjetas translucidas para contenido sobre fondos */
+.tarj-translucida {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   SECCIONES CENTRALES CON IMAGEN DE FONDO (FIJA VS SCROLL)
+   ========================================================================== */
+
+/* Seccion 2: Imagen fija en el fondo (Parallax) */
+#problema {
+    background-image: url('../images/tuberia.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 6rem 1.5rem;
+    position: relative;
+}
+
+#problema .tarj-translucida {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(6px);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+#problema h2 {
+    color: #1a3b5c;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+#problema p {
+    color: #2d3748;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* Seccion 3: Imagen/fondo que se mueve con el scroll */
+#solucion {
+    background-color: #ffffff;
+    padding: 5rem 1.5rem;
+}
+
+/* ==========================================================================
+   ULTIMA SECCION (COLOR DE FONDO DEFINIDO)
+   ========================================================================== */
+#consumo-responsable {
+    background-color: #eaf2f8;
+    padding: 4rem 1.5rem;
+}
+
+/* ==========================================================================
+   GALERIAS E IMAGENES DE PRODUCTOS / SENSORES
+   ========================================================================== */
+.galeria-sensores {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.galeria-sensores figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 320px;
+}
+
+.galeria-sensores figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ==========================================================================
+   FORMATOS DISTINTOS PARA IMAGENES
+   ========================================================================== */
+
+/* Formato 1: Redondas con borde */
+.img-redonda {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.img-redonda:hover {
+    transform: scale(1.04);
+}
+
+/* Formato 2: Tarjetas rectangulares con esquinas redondeadas */
+.img-tarjeta {
+    width: 100%;
+    max-width: 580px;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Formato 3: Imagen sin fondo para el Smartphone Hero */
+.img-hero-movil {
+    width: auto;
+    max-width: 100%;
+    max-height: 480px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 12px 24px rgba(0, 0, 0, 0.15));
+}
+
+/* ==========================================================================
+   ADAPTABILIDAD A DISPOSITIVOS MOVILES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    #hero {
+        padding: 2rem 1rem;
+    }
+
+    .grid-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .texto-hero {
+        max-width: 100%;
+    }
+
+    .texto-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .imagen-hero img {
+        max-height: 380px;
+    }
+
+    .galeria-sensores {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ==========================================================================
+   ESTILOS PARA LAS PAGINAS PERSONALES (Bloque 2 - grupo2)
+   ========================================================================== */
+
+/* Navegacion principal del grupo */
+nav {
+    background-color: #1a3b5c;
+    padding: 0.8rem 2rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* Mini menu de anclas interno */
+nav.mini-menu {
+    background-color: #f0f4f8;
+    padding: 0.5rem 2rem;
+    border-bottom: 1px solid #d1dbe6;
+}
+
+nav.mini-menu ul {
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+nav.mini-menu ul li a {
+    color: #1a3b5c;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+}
+
+nav.mini-menu ul li a:hover {
+    background-color: #d1dbe6;
+    color: #1a3b5c;
+}
+
+/* Contenedores de seccion para paginas personales */
+.contenedor-reinaldo,
+.contenedor-alberto,
+.contenedor-bryan {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.columna-texto {
+    flex: 1;
+    min-width: 280px;
+}
+
+.columna-img {
+    flex: 0 0 auto;
+}
+
+/* Formatos de imagen para paginas personales */
+.img-cuadrada {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border: 3px solid #ffffff;
+}
+
+.img-ancho {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Secciones de paginas personales */
+.seccion-blanca {
+    background-color: #ffffff;
+    padding: 4rem 2rem;
+}
+
+.seccion-negra {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 4rem 2rem;
+}
+
+.seccion-negra h1,
+.seccion-negra h2,
+.seccion-negra h3 {
+    color: #ffffff;
+}
+
+/* Seccion con imagen de fondo fija */
+.seccion-fija {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 5rem 2rem;
+    color: #ffffff;
+}
+
+.seccion-fija h2,
+.seccion-fija h3 {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Seccion con imagen de fondo que se desplaza con el scroll */
+.seccion-scroll {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    padding: 5rem 2rem;
+    color: #ffffff;
+}
+
+.seccion-scroll h2,
+.seccion-scroll h3 {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Footer */
+footer {
+    background-color: #1a3b5c;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.9rem;
+}
