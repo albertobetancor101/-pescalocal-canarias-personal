@@ -64,3 +64,12 @@ Route::get('/miPortal/', function () {
 Route::get('/miPortal/home', function () {
     return view('miPortal.home');
 });
+
+// Bloque 5: resto de enlaces del menú de miPortal
+Route::get('/miPortal/elEquipo', function () {
+    return view('miPortal.elEquipo');
+});
+
+Route::get('/miPortal/acercaDe', function () {
+    return view('miPortal.acercaDe');
+});

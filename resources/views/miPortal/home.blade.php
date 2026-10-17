@@ -2,30 +2,31 @@
 
 <main>
     <!-- 1. HERO / PORTADA -->
-<section id="hero">
-    <div class="contenido-seccion grid-hero">
-        <div class="texto-hero">
-            <h1>AquaAlert</h1>
-            <p class="subtitulo">Protege tu salud y tu hogar: conoce lo que hay en tu agua.</p>
-            <a href="#solucion" class="btn">Descubre más</a>
+    <section id="hero">
+        <div class="contenido-seccion grid-hero">
+            <div class="texto-hero">
+                <h1>PescaLocal Canarias</h1>
+                <p class="subtitulo">Del mar a tu mesa, sin intermediarios: pescado fresco de tu barrio, con el barco que lo trajo.</p>
+                <a href="#solucion" class="btn">Descubre más</a>
+            </div>
+            <div class="imagen-hero">
+                <img src="{{ asset('images/pescalocal-movil.jpeg') }}"
+                     alt="Lotes de pescado del día en la app PescaLocal Canarias"
+                     class="img-hero-movil">
+            </div>
         </div>
-        <div class="imagen-hero">
-            <img src="{{ asset('images/aqualert.jpeg') }}" 
-                    alt="Alerta de calidad de agua en la app AquaAlert" 
-                    class="img-hero-movil">
-        </div>
-    </div>
-</section>
+    </section>
 
     <!-- 2. EL PROBLEMA (Fondo Fijo en CSS) -->
     <section id="problema">
         <div class="contenido-seccion tarj-translucida">
             <h2>El problema</h2>
             <p>
-                El agua doméstica puede contener impurezas invisibles cloro, sodio,
-                metales pesados que afectan a la salud a largo plazo. Además, en
-                Canarias el agua dura y la cal son un problema muy extendido que
-                deteriora tuberías y electrodomésticos.
+                El pescado que llega a los hogares suele pasar por varios intermediarios,
+                y quien lo compra no sabe de qué barco viene ni si se ha mantenido en frío
+                durante todo el recorrido. A la vez, los pescadores locales y las
+                pescaderías de barrio tienen difícil dar a conocer su producto del día,
+                y el pescado fresco que no se vende a tiempo puede acabar desperdiciándose.
             </p>
         </div>
     </section>
@@ -35,45 +36,45 @@
         <div class="contenido-seccion tarj-translucida">
             <h2>La solución</h2>
             <p>
-                Sensores IoT instalados en distintos puntos del hogar monitorizan de
-                forma continua la calidad del agua. Cuando se detecta un riesgo —ya
-                sea para la salud o para la instalación de la vivienda— AquaAlert
-                genera una alerta y recomienda el producto o vendedor más adecuado y
-                cercano para resolverlo.
+                PescaLocal Canarias conecta a las pescaderías de tu barrio con los hogares.
+                Cada pescadería publica el pescado que acaba de llegar, indicando la
+                especie, el precio por kilo, la fecha de captura y el barco o cofradía que
+                lo trajo. Tú ves los lotes del día, con los de tu código postal primero,
+                los reservas por kilos y los recoges hoy mismo enseñando un código.
             </p>
             <div class="galeria-sensores">
                 <figure>
-                    <img src="{{ asset('images/sensor grifo.jpeg') }}" 
-                         alt="Sensor AquaAlert instalado en el grifo de la cocina" 
+                    <img src="{{ asset('images/pescado-fresco.jpeg') }}"
+                         alt="Lote de pescado fresco publicado por una pescadería"
                          class="img-redonda">
-                    <figcaption>Sensor en el grifo — agua de consumo</figcaption>
+                    <figcaption>Lotes del día — con el barco que los trajo</figcaption>
                 </figure>
                 <figure>
-                    <img src="{{ asset('images/sensor ducha.jpeg') }}" 
-                         alt="Sensor AquaAlert instalado en la ducha" 
+                    <img src="{{ asset('images/reserva-codigo.jpeg') }}"
+                         alt="Pantalla de reserva con el código de recogida"
                          class="img-redonda">
-                    <figcaption>Sensor en la ducha — exposición directa</figcaption>
+                    <figcaption>Reserva por kilos — recoge con tu código</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- 4. PROTECCIÓN DE ELECTRODOMÉSTICOS -->
+    <!-- 4. CADENA DE FRÍO -->
     <section id="electrodomesticos">
         <div class="contenido-seccion">
-            <h2>Protege también tus electrodomésticos</h2>
+            <h2>Cadena de frío bajo control</h2>
             <p>
-                La cal no solo afecta a la salud y a las tuberías: reduce la vida útil
-                de lavadoras, lavavajillas y calentadores. AquaAlert también recomienda
-                filtros anti-cal específicos cuando detecta niveles de dureza elevados
-                y sostenidos en el tiempo.
+                Los sensores IoT instalados en la cámara de frío de cada pescadería envían
+                la temperatura al portal, que guarda el histórico de lecturas. Si la
+                temperatura supera el límite, los hogares ven un aviso y las reservas de
+                esa pescadería se pausan hasta que la cámara recupere el frío.
             </p>
             <div class="galeria-sensores">
                 <figure>
-                    <img src="{{ asset('images/electro.jpeg') }}" 
-                         alt="Instalación de hogar protegida de termo, lavadora y lavavajillas" 
+                    <img src="{{ asset('images/camara-frio.jpeg') }}"
+                         alt="Cámara de frío de una pescadería con sensor de temperatura"
                          class="img-tarjeta">
-                    <figcaption>Protección integral en electrodomésticos del hogar</figcaption>
+                    <figcaption>Sensor en la cámara de frío — temperatura en tiempo real</figcaption>
                 </figure>
             </div>
         </div>
@@ -84,15 +85,15 @@
         <div class="contenido-seccion">
             <h2>Consumo responsable</h2>
             <p>
-                En lugar de comprar un purificador o cambiar tuberías "por si acaso",
-                el usuario actúa solo cuando los datos confirman que es necesario:
-                ahorro de recursos, dinero, y alineación con el Objetivo de Desarrollo
-                Sostenible 12 (Producción y Consumo Responsables).
+                Comprar pescado de proximidad apoya a los pescadores de las islas, reduce
+                intermediarios y transporte, y evita que el producto fresco se desperdicie
+                al reservar solo los kilos que necesitas. Todo ello está alineado con el
+                Objetivo de Desarrollo Sostenible 12 (Producción y Consumo Responsables).
             </p>
             <div class="galeria-sensores">
                 <figure>
-                    <img src="{{ asset('images/eco.jpeg') }}" 
-                         alt="Gota de agua cayendo sobre un estanque, símbolo de sostenibilidad" 
+                    <img src="{{ asset('images/puerto.jpeg') }}"
+                         alt="Barcos de pesca en un puerto de Canarias"
                          class="img-redonda">
                     <figcaption>ODS 12: Producción y Consumo Responsables</figcaption>
                 </figure>

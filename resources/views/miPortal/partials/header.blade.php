@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>AquaAlert - Grupo 2</title>
+    <title>PescaLocal Canarias - Grupo 2</title>
     <link rel="stylesheet" href="{{ asset('css/grupo2.css') }}">
 </head>
 <body>

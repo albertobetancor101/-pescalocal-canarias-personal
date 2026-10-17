@@ -20,15 +20,30 @@ body {
 }
 
 /* TIPOGRAFIA Y FUENTES GENERALES EN HEADING (H1, H2, H3) */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     color: #1a3b5c;
     margin-bottom: 1rem;
 }
 
-h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.1; }
-h2 { font-size: 2.2rem; font-weight: 700; }
-h3 { font-size: 1.6rem; font-weight: 600; color: #2b7a9e; }
+h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #2b7a9e;
+}
 
 /* HIPERENLACES GENERALES */
 a {
@@ -208,7 +223,7 @@ section {
 
 /* Seccion 2: Imagen fija en el fondo (Parallax) */
 #problema {
-    background-image: url('../images/tuberia.jpeg');
+    background-image: url('../images/fondo-puerto.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -412,18 +427,20 @@ nav.mini-menu ul li a:hover {
     max-width: 1100px;
     margin: 0 auto;
     display: flex;
-    gap: 3rem;
+    flex-direction: column;
+    /* titulos y parrafos apilados */
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Si el contenedor tiene columna de texto + imagen, vuelve a fila */
+.contenedor-reinaldo:has(.columna-texto),
+.contenedor-alberto:has(.columna-texto),
+.contenedor-bryan:has(.columna-texto) {
+    flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-}
-
-.columna-texto {
-    flex: 1;
-    min-width: 280px;
-}
-
-.columna-img {
-    flex: 0 0 auto;
+    gap: 3rem;
 }
 
 /* Formatos de imagen para paginas personales */
