@@ -52,3 +52,10 @@ td.num,th.num{text-align:right}
 .confirmacion{background:var(--espuma);border:1px solid var(--borde);border-left:4px solid var(--turquesa);border-radius:6px;padding:12px 14px;margin-top:14px;font-size:.94rem}
 footer{border-top:1px solid var(--borde);color:var(--gris);font-size:.85rem;text-align:center;padding:16px}
 @media (max-width:560px){.lote{grid-template-columns:1fr}.grado{font-size:2.4rem}}
+.alerta{color:var(--aviso);font-weight:600}
+.total td{font-weight:700;border-top:2px solid var(--marino)}
+.nota{font-size:.88rem;color:var(--gris);margin-top:10px}
+.producto{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;border-top:1px solid var(--borde);padding:14px 0}
+.producto:first-of-type{border-top:0}
+.producto h3{margin:0;font-size:1.1rem;color:var(--marino)}
+.producto p{margin:2px 0;color:var(--gris);font-size:.92rem}

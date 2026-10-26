@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facturar a una pescadería · PescaLocal Canarias</title>
+<link rel="stylesheet" href="estilo_practica2.css">
+</head>
+<body>
+<header><div class="barra"><div class="marca">Pesca<span>Local</span> Canarias</div><nav><a href="caso1_facturar.html" class="activa">Facturar</a><a href="caso2_catalogo.html">Catálogo</a><a href="caso3_nueva_venta.html">Nueva venta</a><a href="caso4_mis_compras.html">Mis compras</a><a href="caso5_camara_frio.html">Cámara de frío</a></nav></div></header>
+<main>
+<h1>Facturar a una pescadería</h1>
+<p class="sub">Panel del productor. La factura recoge lo que la pescadería compra al productor.</p>
+<section class="panel">
+<h2>Datos de la factura</h2>
+<div class="fila">
+<div><label for="productor">Productor</label><select id="productor"><option>Cofradía de Pescadores de Arguineguín</option><option>Cofradía de Pescadores de Mogán</option><option>Pescados de Arinaga S.L.</option></select></div>
+<div><label for="vendedor">Pescadería</label><select id="vendedor"><option>Pescadería La Lisa</option><option>Pescados El Muelle</option><option>Pescadería Telde Fresco</option></select></div>
+<div><label for="numero">Número de factura</label><input id="numero" type="text" value="FAC-2026-0001"></div>
+<div><label for="fecha">Fecha</label><input id="fecha" type="date" value="2026-10-05"></div>
+</div>
+</section>
+<section class="panel">
+<h2>Líneas de la factura</h2>
+<table>
+<tr><th>Producto</th><th class="num">Cantidad (kg)</th><th class="num">Precio unitario</th><th class="num">Importe</th></tr>
+<tr><td>Vieja</td><td class="num">30,00</td><td class="num">11,00 €</td><td class="num">330,00 €</td></tr>
+<tr><td>Sama</td><td class="num">20,00</td><td class="num">12,50 €</td><td class="num">250,00 €</td></tr>
+<tr class="total"><td colspan="3">Total de la factura</td><td class="num">580,00 €</td></tr>
+</table>
+<p class="nota">Cada factura solo incluye productos del productor que la emite.</p>
+<p style="margin-top:14px"><button type="button">Emitir factura</button></p>
+</section>
+</main>
+<footer>PescaLocal Canarias · Programación Web · Práctica 2 · Maqueta estática con datos de ejemplo</footer>
+</body>
+</html>
