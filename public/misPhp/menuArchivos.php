@@ -1,83 +1,64 @@
 <?php
-/**
- * menuArchivos.php
- * Práctica 3 - Bloque 1.3 y 1.4. Parte de misArchivos.php y añade:
- *  - enlaces a las páginas de la práctica 1 (XPublico.html -> /X, XPrivado.html -> /paginaPersonal/X)
- *  - enlaces para ejecutar los scripts .php, solo del directorio misPhp
- *  - un formulario POST con un select con todos los enlaces, que invoca a ejecutarArchivo.php
- * Grupo 2 - PescaLocal Canarias
- */
+$enlaces = [];
 
-/**
- * Muestra el contenido de un directorio y añade a $enlaces las URL que genera.
- *
- * @param string $ruta    Ruta del directorio en el sistema de archivos.
- * @param string $nombre  Nombre de la carpeta (public, practica o misPhp).
- * @param array  $enlaces Lista de URL, por referencia, para el formulario.
- */
-function listarDirectorio(string $ruta, string $nombre, array &$enlaces): void
+function listarDirectorio($rutaDirectorio)
 {
-    echo "<h2>Contenido de la carpeta <em>" . htmlspecialchars($nombre) . "</em>:</h2>\n";
+    global $enlaces;
 
-    if (!is_dir($ruta)) {
-        echo "<p>La carpeta no existe.</p>\n";
-        return;
-    }
-
-    $entradas = array_diff(scandir($ruta), ['.', '..']);
-    usort($entradas, 'strcasecmp');   // orden alfabético sin distinguir mayúsculas
-
-    echo "<ul>\n";
-    foreach ($entradas as $item) {
-        $esDir  = is_dir($ruta . DIRECTORY_SEPARATOR . $item);
-        $sufijo = $esDir ? ' (dir)' : '';
-        $url    = null;
-
-        // Solo los archivos pueden tener enlace, nunca los directorios
-        if (!$esDir) {
-            if ($nombre === 'public' && preg_match('/^(.+)Publico\.html$/', $item, $m)) {
-                $url = '/' . $m[1];                    // ReinaldoPublico.html -> /Reinaldo
-            } elseif ($nombre === 'practica' && preg_match('/^(.+)Privado\.html$/', $item, $m)) {
-                $url = '/paginaPersonal/' . $m[1];     // ReinaldoPrivado.html -> /paginaPersonal/Reinaldo
-            } elseif ($nombre === 'misPhp' && preg_match('/\.php$/', $item)) {
-                $url = '/misPhp/' . $item;             // solo se ejecutan scripts de misPhp
+    $rutaReal = $rutaDirectorio;
+    if ($rutaReal && is_dir($rutaReal)) {
+        $elementos = scandir($rutaReal);
+        foreach ($elementos as $elemento) {
+            if ($elemento !== '.' && $elemento !== '..') {
+                $rutaCompleta = $rutaReal . DIRECTORY_SEPARATOR . $elemento;
+                $dir = is_dir($rutaCompleta) ? ' (dir)' : '';
+                switch (basename($rutaDirectorio)) {
+                    case 'public':
+                        if (str_ends_with($elemento, '.html')) {
+                            $enlace = "/$elemento";
+                            $enlaces[] = $enlace;
+                            echo "<li><a href='http://pweb26.test$enlace'>$elemento</a></li>";
+                        } else {
+                            echo "<li>$elemento$dir</li>";
+                        }
+                        break;
+                    case 'practica':
+                        if (str_ends_with($elemento, '.html')) {
+                            $enlace = '/paginaPersonal/' . str_replace('Privado.html', '', $elemento);
+                            $enlaces[] = $enlace;
+                            echo "<li><a href='http://pweb26.test$enlace'>$elemento</a></li>";
+                        } else {
+                            echo "<li>$elemento$dir</li>";
+                        }
+                        break;
+                    case 'misPhp':
+                        if (str_ends_with($elemento, '.php')) {
+                            $enlace = "/misPhp/$elemento";
+                            $enlaces[] = $enlace;
+                            echo "<li><a href='http://pweb26.test$enlace'>$elemento</a></li>";
+                        } else {
+                            echo "<li>$elemento$dir</li>";
+                        }
+                        break;
+                }
             }
         }
-
-        if ($url !== null) {
-            $enlaces[] = $url;
-            echo '  <li><a href="' . htmlspecialchars($url) . '">'
-               . htmlspecialchars($item) . "</a></li>\n";
-        } else {
-            echo '  <li>' . htmlspecialchars($item) . $sufijo . "</li>\n";
-        }
     }
-    echo "</ul>\n";
 }
 
-$enlaces = [];
-?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Menú de archivos</title>
-</head>
-<body>
-<?php
-listarDirectorio(dirname(__DIR__), 'public', $enlaces);                    // public
-listarDirectorio(dirname(__DIR__, 2) . '/practica', 'practica', $enlaces); // raíz del proyecto/practica
-listarDirectorio(__DIR__, 'misPhp', $enlaces);                             // public/misPhp
-?>
+echo "<h2>Contenido de la carpeta <i>public</i>:</h2>";
+listarDirectorio('../../public');
+echo "<h2>Contenido de la carpeta <i>practica</i>:</h2>";
+listarDirectorio('../../practica');
+echo "<h2>Contenido de la carpeta <i>misPhp</i>:</h2>";
+listarDirectorio('../misPhp');
 
-<h2>Selecciona que archivo quieres ejecutar</h2>
-<form method="post" action="/misPhp/ejecutarArchivo.php">
-    <select name="orden">
-        <?php foreach ($enlaces as $enlace): ?>
-            <option value="<?= htmlspecialchars($enlace) ?>">'<?= htmlspecialchars($enlace) ?>'</option>
-        <?php endforeach; ?>
-    </select>
-    <button type="submit">Ejecutar</button>
-</form>
-</body>
-</html>
+echo "<h2>Selecciona que archivo quieres ejecutar</h2>";
+echo "<form method='post' action='/misPhp/ejecutarArchivo.php'>";
+echo "<select name='orden'>";
+foreach ($enlaces as $enlace) {
+    echo "<option value='$enlace'>'$enlace'</option>";
+}
+echo "</select>";
+echo "<button type='submit'>Ejecutar</button>";
+echo "</form>";
