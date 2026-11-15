@@ -1,0 +1,49 @@
+/* Estilos de los casos de uso de miPortal (facturas, catálogo, ventas y compras).
+   Todas las reglas cuelgan de .caso para no afectar al resto del portal. */
+
+.caso { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }
+
+/* Títulos: se redefinen porque grupo2.css les da un tamaño muy grande */
+.caso h1 { font-size: 1.6rem; margin: 0 0 4px; color: #0b2a43; }
+.caso h2 { font-size: 1.1rem; margin: 0 0 12px; color: #0b2a43; }
+.caso h3 { font-size: 1.1rem; margin: 0; color: #0b2a43; }
+.caso .sub { color: #5c7380; margin: 0 0 24px; }
+
+/* Cajas blancas que agrupan cada bloque de contenido */
+.caso .panel { background: #fff; border: 1px solid #cfe0e0; border-radius: 8px; padding: 20px 22px; margin-bottom: 18px; }
+
+/* Formularios */
+.caso .fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 18px; margin-bottom: 16px; }
+.caso label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+.caso input, .caso select { width: 100%; padding: 9px 10px; border: 1px solid #b8cfd0; border-radius: 6px; font: inherit; background: #fff; }
+.caso button, .caso .boton { display: inline-block; background: #12a3a0; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.caso .boton:hover { color: #fff; }
+
+/* Tablas de líneas */
+.caso table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.caso th, .caso td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #cfe0e0; }
+.caso th { background: #eaf5f4; color: #0b2a43; }
+.caso td.num, .caso th.num { text-align: right; }
+.caso .total td { font-weight: 700; border-top: 2px solid #0b2a43; }
+.caso .nota { font-size: .88rem; color: #5c7380; margin-top: 10px; }
+
+/* Listado de productos del catálogo */
+.caso .producto { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center; border-top: 1px solid #cfe0e0; padding: 14px 0; }
+.caso .producto p { margin: 2px 0; color: #5c7380; font-size: .92rem; }
+.caso .precio { font-size: 1.2rem; font-weight: 700; color: #0b2a43; }
+
+/* Resumen de la cuenta del cliente */
+.caso .resumen { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.caso .resumen div { font-size: .92rem; color: #5c7380; }
+.caso .resumen strong { display: block; font-size: 1.4rem; color: #0b2a43; }
+
+/* Mensajes de éxito y de error */
+.caso .exito { background: #eaf5f4; border-left: 4px solid #12a3a0; border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; }
+.caso .errores { background: #fdf0e8; border-left: 4px solid #b4551d; border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; color: #7a3410; }
+.caso .errores ul { margin: 6px 0 0 20px; }
+
+/* Texto de las tablas de listado y enlaces */
+.caso a { color: #0b6e99; }
+.caso a.boton { color: #fff; }
+
+@media (max-width: 560px) { .caso .producto { grid-template-columns: 1fr; } }

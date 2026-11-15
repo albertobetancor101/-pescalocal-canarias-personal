@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\CatalogoController;
+use App\Http\Controllers\CompraController;
+use App\Http\Controllers\FacturaController;
+use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -72,4 +76,25 @@ Route::get('/miPortal/elEquipo', function () {
 
 Route::get('/miPortal/acercaDe', function () {
     return view('miPortal.acercaDe');
+});
+
+// Bloque 4: casos de uso (facturas, catálogo, ventas y compras), todas con nombre
+Route::prefix('miPortal')->group(function () {
+    // Caso 1: facturar (create va antes que {pedido} para que no se confunda con un id)
+    Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');
+    Route::get('/facturas/create', [FacturaController::class, 'create'])->name('facturas.create');
+    Route::post('/facturas', [FacturaController::class, 'store'])->name('facturas.store');
+    Route::get('/facturas/{pedido}', [FacturaController::class, 'show'])->name('facturas.show')->whereNumber('pedido');
+
+    // Caso 2: catálogo de las pescaderías
+    Route::get('/pescaderias', [CatalogoController::class, 'index'])->name('catalogo.index');
+    Route::get('/pescaderias/{vendedor}', [CatalogoController::class, 'show'])->name('catalogo.show')->whereNumber('vendedor');
+
+    // Caso 3: nueva venta en una pescadería
+    Route::get('/pescaderias/{vendedor}/venta', [VentaController::class, 'create'])->name('ventas.create')->whereNumber('vendedor');
+    Route::post('/pescaderias/{vendedor}/venta', [VentaController::class, 'store'])->name('ventas.store')->whereNumber('vendedor');
+
+    // Caso 4: compras de los clientes
+    Route::get('/clientes', [CompraController::class, 'index'])->name('compras.index');
+    Route::get('/clientes/{cliente}/compras', [CompraController::class, 'show'])->name('compras.show')->whereNumber('cliente');
 });
