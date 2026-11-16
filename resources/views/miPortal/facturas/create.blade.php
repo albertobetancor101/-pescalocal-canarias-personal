@@ -1,9 +1,11 @@
-{{-- Vista: formulario de nueva factura. Recibe $productores (con sus productos) y $vendedores. --}}
+{{-- Vista (productor): formulario de nueva factura.
+     Recibe $productor (el emisor, el usuario conectado), $productos (solo los suyos) y $vendedores (receptoras). --}}
 @extends('miPortal.layout')
 
 @section('contenido')
-    <h1>Facturar a una pescadería</h1>
-    <p class="sub">Panel del productor. La factura recoge lo que la pescadería compra al productor.</p>
+    <h1>Nueva factura</h1>
+    <p class="emisor">Emitida por: {{ $productor->nombre }}</p>
+    <p class="destino">La factura recoge lo que la pescadería compra a este productor.</p>
 
     <form method="POST" action="{{ route('facturas.store') }}">
         @csrf
@@ -11,16 +13,7 @@
             <h2>Datos de la factura</h2>
             <div class="fila">
                 <div>
-                    <label for="id_productor">Productor</label>
-                    <select id="id_productor" name="id_productor">
-                        <option value="">-- Elige --</option>
-                        @foreach ($productores as $productor)
-                            <option value="{{ $productor->id }}" @selected(old('id_productor') == $productor->id)>{{ $productor->nombre }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label for="id_vendedor">Pescadería</label>
+                    <label for="id_vendedor">Pescadería receptora</label>
                     <select id="id_vendedor" name="id_vendedor">
                         <option value="">-- Elige --</option>
                         @foreach ($vendedores as $vendedor)
@@ -46,15 +39,11 @@
                     <label for="id_producto">Producto</label>
                     <select id="id_producto" name="id_producto">
                         <option value="">-- Elige --</option>
-                        {{-- Los productos se agrupan por productor; el precio unitario es el del producto --}}
-                        @foreach ($productores as $productor)
-                            <optgroup label="{{ $productor->nombre }}">
-                                @foreach ($productor->productos as $producto)
-                                    <option value="{{ $producto->id }}" @selected(old('id_producto') == $producto->id)>
-                                        {{ $producto->nombre }} ({{ number_format($producto->precio, 2, ',', '.') }} €/kg)
-                                    </option>
-                                @endforeach
-                            </optgroup>
+                        {{-- Solo aparecen los productos del productor conectado --}}
+                        @foreach ($productos as $producto)
+                            <option value="{{ $producto->id }}" @selected(old('id_producto') == $producto->id)>
+                                {{ $producto->nombre }} ({{ number_format($producto->precio, 2, ',', '.') }} €/kg)
+                            </option>
                         @endforeach
                     </select>
                 </div>

@@ -1,11 +1,13 @@
-{{-- Vista: formulario de nueva venta. Recibe $vendedor, $clientes y $productos (con pivot precio y stock). --}}
+{{-- Vista (pescadería): formulario de nueva venta.
+     Recibe $vendedor (la pescadería conectada), $clientes y $productos (solo los de su tienda, con pivot precio y stock). --}}
 @extends('miPortal.layout')
 
 @section('contenido')
     <h1>Registrar una venta</h1>
-    <p class="sub">Panel de {{ $vendedor->nombre_comercial }}. Se genera un ticket para el cliente.</p>
+    <p class="emisor">Emitido por: {{ $vendedor->nombre_comercial }}</p>
+    <p class="destino">Se genera un ticket para el cliente.</p>
 
-    <form method="POST" action="{{ route('ventas.store', $vendedor) }}">
+    <form method="POST" action="{{ route('ventas.store') }}">
         @csrf
         <div class="panel">
             <h2>Datos del ticket</h2>
@@ -15,7 +17,7 @@
                     <select id="id_cliente" name="id_cliente">
                         <option value="">-- Elige --</option>
                         @foreach ($clientes as $cliente)
-                            <option value="{{ $cliente->id }}" @selected(old('id_cliente') == $cliente->id)>{{ $cliente->nombre }} · {{ $cliente->email }}</option>
+                            <option value="{{ $cliente->id }}" @selected(old('id_cliente') == $cliente->id)>{{ $cliente->nombre }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -43,7 +45,6 @@
             </div>
             <p class="nota">Al registrar el ticket se descuentan los kilos vendidos del stock de la pescadería.</p>
             <p><button type="submit">Registrar ticket</button></p>
-            <p><a href="{{ route('catalogo.show', $vendedor) }}">Volver al catálogo</a></p>
         </div>
     </form>
 @endsection

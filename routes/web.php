@@ -3,6 +3,11 @@
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\FacturaController;
+use App\Http\Controllers\FacturaRecibidaController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\Practica4Controller;
+use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,23 +83,46 @@ Route::get('/miPortal/acercaDe', function () {
     return view('miPortal.acercaDe');
 });
 
-// Bloque 4: casos de uso (facturas, catálogo, ventas y compras), todas con nombre
+// Casos de uso de miPortal: rutas públicas, autenticación y rutas separadas por rol
 Route::prefix('miPortal')->group(function () {
-    // Caso 1: facturar (create va antes que {pedido} para que no se confunda con un id)
-    Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');
-    Route::get('/facturas/create', [FacturaController::class, 'create'])->name('facturas.create');
-    Route::post('/facturas', [FacturaController::class, 'store'])->name('facturas.store');
-    Route::get('/facturas/{pedido}', [FacturaController::class, 'show'])->name('facturas.show')->whereNumber('pedido');
-
-    // Caso 2: catálogo de las pescaderías
+    // Públicas: el catálogo de cada pescadería se puede ver sin iniciar sesión
     Route::get('/pescaderias', [CatalogoController::class, 'index'])->name('catalogo.index');
     Route::get('/pescaderias/{vendedor}', [CatalogoController::class, 'show'])->name('catalogo.show')->whereNumber('vendedor');
 
-    // Caso 3: nueva venta en una pescadería
-    Route::get('/pescaderias/{vendedor}/venta', [VentaController::class, 'create'])->name('ventas.create')->whereNumber('vendedor');
-    Route::post('/pescaderias/{vendedor}/venta', [VentaController::class, 'store'])->name('ventas.store')->whereNumber('vendedor');
+    // Autenticación: login (la ruta 'login' es a la que redirige el middleware auth), registro y logout
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
+    Route::post('/registro', [RegistroController::class, 'store'])->name('registro.store');
 
-    // Caso 4: compras de los clientes
-    Route::get('/clientes', [CompraController::class, 'index'])->name('compras.index');
-    Route::get('/clientes/{cliente}/compras', [CompraController::class, 'show'])->name('compras.show')->whereNumber('cliente');
+    // Práctica 4, bloque 1 (RH): JavaScript básico
+    Route::get('/practica4/basico-rh', [Practica4Controller::class, 'basicoRH'])->name('practica4.basico_rh');
+
+    // PRODUCTOR: sus facturas (create va antes que {pedido}) y sus productos
+    Route::middleware(['auth', 'rol:productor'])->group(function () {
+        Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');
+        Route::get('/facturas/create', [FacturaController::class, 'create'])->name('facturas.create');
+        Route::post('/facturas', [FacturaController::class, 'store'])->name('facturas.store');
+        Route::get('/facturas/{pedido}', [FacturaController::class, 'show'])->name('facturas.show')->whereNumber('pedido');
+
+        Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
+        Route::get('/productos/create', [ProductoController::class, 'create'])->name('productos.create');
+        Route::post('/productos', [ProductoController::class, 'store'])->name('productos.store');
+    });
+
+    // PESCADERÍA: facturas recibidas (solo lectura), ventas y nueva venta
+    Route::middleware(['auth', 'rol:pescaderia'])->group(function () {
+        Route::get('/facturas-recibidas', [FacturaRecibidaController::class, 'index'])->name('recibidas.index');
+        Route::get('/facturas-recibidas/{pedido}', [FacturaRecibidaController::class, 'show'])->name('recibidas.show')->whereNumber('pedido');
+
+        Route::get('/ventas', [VentaController::class, 'index'])->name('ventas.index');
+        Route::get('/ventas/create', [VentaController::class, 'create'])->name('ventas.create');
+        Route::post('/ventas', [VentaController::class, 'store'])->name('ventas.store');
+    });
+
+    // CLIENTE: sus compras
+    Route::middleware(['auth', 'rol:cliente'])->group(function () {
+        Route::get('/compras', [CompraController::class, 'index'])->name('compras.index');
+    });
 });

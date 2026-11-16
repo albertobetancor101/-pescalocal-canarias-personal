@@ -1,26 +1,26 @@
-{{-- Vista: lista de clientes. Recibe $clientes (con tickets_count). --}}
+{{-- Vista (cliente): sus compras. Recibe $cliente, $tickets (solo los del cliente conectado, con vendedor y detalles.producto) y $gastado. --}}
 @extends('miPortal.layout')
 
 @section('contenido')
     <h1>Mis compras</h1>
-    <p class="sub">Elige un cliente para ver sus compras.</p>
+    <p class="sub">Cuenta de {{ $cliente->nombre }}.</p>
 
     <div class="panel">
-        <table>
-            <tr>
-                <th>Cliente</th>
-                <th>Email</th>
-                <th class="num">Tickets</th>
-                <th></th>
-            </tr>
-            @foreach ($clientes as $cliente)
-                <tr>
-                    <td>{{ $cliente->nombre }}</td>
-                    <td>{{ $cliente->email }}</td>
-                    <td class="num">{{ $cliente->tickets_count }}</td>
-                    <td><a href="{{ route('compras.show', $cliente) }}">Ver compras</a></td>
-                </tr>
-            @endforeach
-        </table>
+        <div class="resumen">
+            <div><strong>{{ $tickets->count() }}</strong>Tickets</div>
+            <div><strong>{{ number_format($gastado, 2, ',', '.') }} €</strong>Gastado</div>
+        </div>
     </div>
+
+    @foreach ($tickets as $ticket)
+        <div class="panel">
+            <h2>Ticket nº {{ $ticket->id }} · {{ $ticket->fecha->format('d/m/Y H:i') }}</h2>
+            <p class="emisor">Emitido por: {{ $ticket->vendedor->nombre_comercial }}</p>
+            @include('miPortal.partials.lineas', [
+                'lineas' => $ticket->detalles,
+                'total' => $ticket->total(),
+                'etiqueta' => 'Total del ticket',
+            ])
+        </div>
+    @endforeach
 @endsection

@@ -4,39 +4,45 @@ namespace App\Http\Controllers;
 
 use App\Models\DetallePedido;
 use App\Models\Pedido;
-use App\Models\Producto;
-use App\Models\Productor;
 use App\Models\Vendedor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-// Caso 1: un productor factura a una pescadería (una factura = un Pedido con una línea)
+// Facturas del PRODUCTOR conectado (rutas protegidas con auth + rol:productor).
+// El productor sale siempre del usuario (auth()->user()), nunca del formulario ni de la URL.
 class FacturaController extends Controller
 {
-    // Lista todas las facturas emitidas. No recibe parámetros.
+    // Lista solo las facturas emitidas por el productor conectado. No recibe parámetros.
     public function index()
     {
-        $pedidos = Pedido::with(['productor', 'vendedor', 'detalles'])
+        $productor = auth()->user()->productor;
+
+        $pedidos = Pedido::where('id_productor', $productor->id)
+            ->with(['productor', 'vendedor', 'detalles'])
             ->orderBy('id', 'desc')
             ->get();
 
         return view('miPortal.facturas.index', ['pedidos' => $pedidos]);
     }
 
-    // Muestra el formulario de nueva factura. No recibe parámetros.
+    // Formulario de nueva factura. Solo ofrece los productos del productor conectado.
     public function create()
     {
+        $productor = auth()->user()->productor;
+
         return view('miPortal.facturas.create', [
-            'productores' => Productor::with('productos')->get(),
+            'productor' => $productor,
+            'productos' => $productor->productos,
             'vendedores' => Vendedor::all(),
         ]);
     }
 
-    // Guarda la factura. Recibe por POST: id_productor, id_vendedor, numero_factura, fecha, id_producto y cantidad.
+    // Guarda la factura. Recibe por POST: id_vendedor, numero_factura, fecha, id_producto y cantidad.
     public function store(Request $request)
     {
+        $productor = auth()->user()->productor;
+
         $request->validate([
-            'id_productor' => 'required|exists:productores,id',
             'id_vendedor' => 'required|exists:vendedores,id',
             'numero_factura' => 'required|max:20|unique:pedidos,numero_factura',
             'fecha' => 'required|date',
@@ -51,7 +57,6 @@ class FacturaController extends Controller
             'numeric' => 'El campo :attribute debe ser un número.',
             'gt' => 'El campo :attribute debe ser mayor que :value.',
         ], [
-            'id_productor' => 'productor',
             'id_vendedor' => 'pescadería',
             'numero_factura' => 'número de factura',
             'fecha' => 'fecha',
@@ -59,18 +64,19 @@ class FacturaController extends Controller
             'cantidad' => 'cantidad',
         ]);
 
-        // Regla de negocio: la factura solo puede incluir productos del productor que factura
-        $producto = Producto::find($request->id_producto);
-        if ($producto->id_productor != $request->id_productor) {
+        // Regla de negocio: se busca el producto SOLO entre los del productor conectado.
+        // Si es de otro productor, no aparece y se rechaza.
+        $producto = $productor->productos()->find($request->id_producto);
+        if (! $producto) {
             return back()
-                ->withErrors(['id_producto' => 'El producto elegido no pertenece al productor seleccionado.'])
+                ->withErrors(['id_producto' => 'Solo puedes facturar tus propios productos.'])
                 ->withInput();
         }
 
         // Transacción: o se guardan la factura y su línea, o no se guarda nada
-        $pedido = DB::transaction(function () use ($request, $producto) {
+        $pedido = DB::transaction(function () use ($request, $productor, $producto) {
             $pedido = Pedido::create([
-                'id_productor' => $request->id_productor,
+                'id_productor' => $productor->id, // sale del usuario, no del formulario
                 'id_vendedor' => $request->id_vendedor,
                 'numero_factura' => $request->numero_factura,
                 'fecha' => $request->fecha,
@@ -89,9 +95,13 @@ class FacturaController extends Controller
         return redirect()->route('facturas.show', $pedido)->with('exito', 'Factura emitida correctamente.');
     }
 
-    // Muestra una factura con su línea. Recibe el Pedido por la URL (/facturas/{pedido}).
+    // Muestra una factura. Recibe el Pedido por la URL (/facturas/{pedido}); 403 si no es del productor.
     public function show(Pedido $pedido)
     {
+        if ($pedido->id_productor != auth()->user()->id_productor) {
+            abort(403);
+        }
+
         $pedido->load(['productor', 'vendedor', 'detalles.producto']);
 
         return view('miPortal.facturas.show', ['pedido' => $pedido]);

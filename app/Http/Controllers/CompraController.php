@@ -2,23 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cliente;
+use App\Models\Ticket;
 
-// Caso 4: el cliente consulta sus compras (tickets)
+// Compras del CLIENTE conectado (ruta con auth + rol:cliente)
 class CompraController extends Controller
 {
-    // Lista los clientes con su número de tickets. No recibe parámetros.
+    // Lista solo los tickets del cliente conectado y lo que ha gastado. No recibe parámetros.
     public function index()
     {
-        $clientes = Cliente::withCount('tickets')->get();
+        $cliente = auth()->user()->cliente;
 
-        return view('miPortal.compras.index', ['clientes' => $clientes]);
-    }
-
-    // Muestra los tickets de un cliente y lo que ha gastado en total. Recibe el Cliente por la URL.
-    public function show(Cliente $cliente)
-    {
-        $tickets = $cliente->tickets()
+        $tickets = Ticket::where('id_cliente', $cliente->id)
             ->with(['vendedor', 'detalles.producto'])
             ->orderBy('fecha', 'desc')
             ->get();
@@ -26,7 +20,7 @@ class CompraController extends Controller
         // Suma del total de cada ticket
         $gastado = $tickets->sum(fn ($ticket) => $ticket->total());
 
-        return view('miPortal.compras.show', [
+        return view('miPortal.compras.index', [
             'cliente' => $cliente,
             'tickets' => $tickets,
             'gastado' => $gastado,

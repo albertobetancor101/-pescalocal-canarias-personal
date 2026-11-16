@@ -1,0 +1,24 @@
+/* Menú desplegable "Práctica4" del header (compartido por el grupo) */
+
+header nav ul li.desplegable { position: relative; }
+
+/* Submenú oculto; se coloca debajo y en vertical */
+header nav ul li.desplegable ul.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    min-width: 180px;
+    background-color: #2b7a9e;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 0.3rem 0;
+}
+
+/* Se muestra con el ratón o con el teclado */
+header nav ul li.desplegable:hover ul.submenu,
+header nav ul li.desplegable:focus-within ul.submenu { display: flex; }
+
+header nav ul li.desplegable ul.submenu li a { display: block; }

@@ -11,7 +11,7 @@
             <div class="producto">
                 <div>
                     <h3>{{ $producto->nombre }}</h3>
-                    <p>{{ $producto->productor->nombre }} · Puerto de {{ $producto->productor->puerto }}</p>
+                    <p>{{ $producto->productor->nombre }} · {{ $producto->productor->puerto }}</p>
                 </div>
                 <div>
                     <div class="precio">{{ number_format($producto->pivot->precio, 2, ',', '.') }} € / kg</div>
@@ -20,7 +20,6 @@
             </div>
         @endforeach
         <br>
-        <a class="boton" href="{{ route('ventas.create', $vendedor) }}">Registrar una venta</a>
         <p><a href="{{ route('catalogo.index') }}">Volver a las pescaderías</a></p>
     </div>
 @endsection

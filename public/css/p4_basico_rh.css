@@ -1,0 +1,10 @@
+/* Disposición del formulario de Práctica 4, Básico RH */
+
+/* Fila superior: cuadro de texto ancho y boton1 a su derecha */
+.caso .rh-superior { display: flex; gap: 12px; margin-bottom: 16px; }
+.caso .rh-superior input { flex: 1; }
+
+/* Fila inferior: textarea grande y columna de controles a la derecha */
+.caso .rh-inferior { display: flex; gap: 12px; align-items: flex-start; }
+.caso .rh-inferior textarea { flex: 1; padding: 9px 10px; border: 1px solid #b8cfd0; border-radius: 6px; font: inherit; resize: vertical; }
+.caso .rh-columna { display: flex; flex-direction: column; gap: 12px; width: 180px; }

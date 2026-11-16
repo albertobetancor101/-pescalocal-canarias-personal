@@ -47,3 +47,17 @@
 .caso a.boton { color: #fff; }
 
 @media (max-width: 560px) { .caso .producto { grid-template-columns: 1fr; } }
+
+/* Quién emite el documento (factura o ticket): bien visible bajo el título */
+.caso .emisor { font-size: 1.15rem; font-weight: 700; color: #0b2a43; margin: 0 0 2px; }
+.caso .destino { font-size: 1rem; color: #5c7380; margin: 0 0 20px; }
+.caso td.emisor-celda { font-weight: 600; }
+.caso .login { max-width: 520px; }
+.caso .grupo-rol { border-top: 1px solid #cfe0e0; margin-top: 14px; padding-top: 12px; }
+
+/* Menú de sesión (está en el header, fuera de .caso) */
+header nav ul { flex-wrap: wrap; align-items: center; }
+header nav ul li.sesion { color: #ffffff; font-size: 0.9rem; font-weight: 600; }
+header nav ul li form { margin: 0; }
+.btn-salir { background: rgba(255, 255, 255, 0.2); color: #ffffff; border: 0; border-radius: 6px; padding: 0.5rem 1rem; font: inherit; font-weight: 500; cursor: pointer; }
+.btn-salir:hover { background: rgba(255, 255, 255, 0.35); }

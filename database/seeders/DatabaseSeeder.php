@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             DetalleTicketSeeder::class,
             SensoresSeeder::class,
             LecturasSensorSeeder::class,
+            UsersSeeder::class, // al final: necesita que ya existan productores, vendedores y clientes
         ]);
     }
 }
