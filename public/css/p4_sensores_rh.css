@@ -1,0 +1,15 @@
+/* Disposición del formulario de Práctica 4, Sensores RH */
+
+/* Campos de solo lectura en gris */
+.caso input[readonly] { background: #eef3f3; }
+
+/* El checkbox no debe ocupar todo el ancho como el resto de inputs */
+.caso .solo-local { align-self: end; }
+.caso .solo-local input[type="checkbox"] { width: auto; margin-right: 6px; }
+
+/* Fila de botones y botones deshabilitados */
+.caso .rh-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.caso button:disabled { background: #b8cfd0; cursor: not-allowed; }
+
+/* Textarea con las URL generadas */
+.caso textarea { width: 100%; padding: 9px 10px; border: 1px solid #b8cfd0; border-radius: 6px; font-family: monospace; font-size: .85rem; resize: vertical; box-sizing: border-box; }

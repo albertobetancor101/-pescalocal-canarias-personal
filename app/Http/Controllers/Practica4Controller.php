@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sensor;
+
 class Practica4Controller extends Controller
 {
     /**
@@ -10,5 +12,13 @@ class Practica4Controller extends Controller
     public function basicoRH()
     {
         return view('miPortal.practica4.basico_rh');
+    }
+
+    /**
+     * Práctica 4, bloque 2 (Reinaldo): formulario de sensores. Pasa todos los sensores a la vista.
+     */
+    public function sensoresRH()
+    {
+        return view('miPortal.practica4.sensores_rh', ['sensores' => Sensor::all()]);
     }
 }

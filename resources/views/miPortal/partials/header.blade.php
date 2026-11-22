@@ -47,6 +47,7 @@
                     <a href="#">Práctica4</a>
                     <ul class="submenu">
                         <li><a href="{{ route('practica4.basico_rh') }}">Básico RH</a></li>
+                        <li><a href="{{ route('practica4.sensores_rh') }}">Sensores RH</a></li>
                     </ul>
                 </li>
             </ul>

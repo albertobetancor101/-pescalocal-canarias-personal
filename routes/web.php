@@ -99,6 +99,9 @@ Route::prefix('miPortal')->group(function () {
     // Práctica 4, bloque 1 (RH): JavaScript básico
     Route::get('/practica4/basico-rh', [Practica4Controller::class, 'basicoRH'])->name('practica4.basico_rh');
 
+    // Práctica 4, bloque 2 (RH): formulario de sensores
+    Route::get('/practica4/sensores-rh', [Practica4Controller::class, 'sensoresRH'])->name('practica4.sensores_rh');
+
     // PRODUCTOR: sus facturas (create va antes que {pedido}) y sus productos
     Route::middleware(['auth', 'rol:productor'])->group(function () {
         Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');
