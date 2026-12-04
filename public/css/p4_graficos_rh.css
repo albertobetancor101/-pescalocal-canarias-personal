@@ -1,0 +1,7 @@
+/* Disposición de la página de Práctica 4, Gráficos RH */
+
+/* El botón se alinea con el select */
+.caso .boton-dibujar { align-self: end; }
+
+/* Caja del gráfico: Chart.js ajusta el canvas al ancho de la caja */
+.caso .grafico-caja { position: relative; max-width: 820px; margin-top: 12px; }
