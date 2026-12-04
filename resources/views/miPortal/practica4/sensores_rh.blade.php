@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="{{ asset('css/p4_sensores_rh.css') }}">
 
     <h1>Práctica 4 · Sensores RH</h1>
-    <p class="sub">Genera en el textarea las URL del API para guardar lecturas (no se invoca el API).</p>
+    <p class="sub">Genera en el textarea las URL del API para guardar lecturas. Con soloLocal desmarcado se envían al servidor.</p>
 
     <div class="panel">
         <form onsubmit="return false;">
@@ -66,7 +66,7 @@
                     </label>
                 </div>
             </div>
-            <p class="nota">Marca soloLocal para habilitar los botones.</p>
+            <p class="nota">soloLocal marcado: solo se simula en el textarea. Desmarcado: se guarda en la base de datos.</p>
 
             {{-- Botones --}}
             <div class="rh-botones">
@@ -83,4 +83,5 @@
 
     {{-- JavaScript de este bloque --}}
     <script src="{{ asset('js/p4_sensores_rh.js') }}"></script>
+    <script src="{{ asset('js/p4_sensores_rh_ajax.js') }}"></script>
 @endsection
