@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+
 // Inicio y cierre de sesión (sin paquetes: solo la clase Auth de Laravel)
 class LoginController extends Controller
 {

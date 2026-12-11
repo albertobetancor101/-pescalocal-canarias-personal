@@ -35,6 +35,7 @@
                         <li><a href="{{ route('compras.index') }}">Mis compras</a></li>
                         <li><a href="{{ route('carrito.index') }}">Carrito</a></li>
                     @endif
+                    <li><a href="{{ route('muro.index') }}">Muro</a></li>
                     <li class="sesion">{{ auth()->user()->name }} ({{ auth()->user()->rol }})</li>
                     <li>
                         <form method="POST" action="{{ route('logout') }}">

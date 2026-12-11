@@ -12,6 +12,7 @@ use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CarritoController;
+use App\Http\Controllers\MuroController;
 
 Route::get('/', function () {
     return redirect('/miPortal');
@@ -153,5 +154,12 @@ Route::prefix('miPortal')->group(function () {
     // Práctica 5, bloque 3: pago con PayPal (Alberto)
     Route::post('/carrito/pago', [CarritoController::class, 'crearPago'])->name('carrito.crearPago');
     Route::post('/carrito/pago/{id}', [CarritoController::class, 'capturarPago'])->name('carrito.capturarPago');
+    });
+
+    // Práctica 6: muro de mensajes (cualquier usuario registrado)
+    Route::middleware('auth')->group(function () {
+    Route::get('/muro', [MuroController::class, 'index'])->name('muro.index');
+    Route::get('/muro/crear', [MuroController::class, 'create'])->name('muro.create');
+    Route::post('/muro', [MuroController::class, 'store'])->name('muro.store');
     });
 });
