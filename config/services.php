@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+
+    
+    // Práctica 5: PayPal en modo sandbox (pruebas)
+    'paypal' => [
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+        'secret' => env('PAYPAL_SECRET'),
+        'url' => 'https://api-m.sandbox.paypal.com',
+    ],
+
 ];

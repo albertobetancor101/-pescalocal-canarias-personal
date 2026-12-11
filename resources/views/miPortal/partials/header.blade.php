@@ -33,6 +33,7 @@
                         <li><a href="{{ route('recibidas.index') }}">Facturas recibidas</a></li>
                     @else
                         <li><a href="{{ route('compras.index') }}">Mis compras</a></li>
+                        <li><a href="{{ route('carrito.index') }}">Carrito</a></li>
                     @endif
                     <li class="sesion">{{ auth()->user()->name }} ({{ auth()->user()->rol }})</li>
                     <li>

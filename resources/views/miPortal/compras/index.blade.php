@@ -16,6 +16,9 @@
         <div class="panel">
             <h2>Ticket nº {{ $ticket->id }} · {{ $ticket->fecha->format('d/m/Y H:i') }}</h2>
             <p class="emisor">Emitido por: {{ $ticket->vendedor->nombre_comercial }}</p>
+                @if ($ticket->metodo_pago == 'paypal')
+                <p>Pagado con PayPal · id del pago: {{ $ticket->id_pago }}</p>
+            @endif
             @include('miPortal.partials.lineas', [
                 'lineas' => $ticket->detalles,
                 'total' => $ticket->total(),

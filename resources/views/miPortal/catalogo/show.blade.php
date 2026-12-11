@@ -16,6 +16,16 @@
                 <div>
                     <div class="precio">{{ number_format($producto->pivot->precio, 2, ',', '.') }} € / kg</div>
                     <p>{{ number_format($producto->pivot->stock, 2, ',', '.') }} kg disponibles</p>
+                                        {{-- Práctica 5: los clientes pueden añadir el producto al carrito --}}
+                    @if (auth()->check() && auth()->user()->rol == 'cliente')
+                        <form method="POST" action="{{ route('carrito.anadir') }}">
+                            @csrf
+                            <input type="hidden" name="id_vendedor" value="{{ $vendedor->id }}">
+                            <input type="hidden" name="id_producto" value="{{ $producto->id }}">
+                            <input type="number" name="cantidad" value="1" min="0.1" step="0.1" style="width: 80px"> kg
+                            <button type="submit">Añadir al carrito</button>
+                        </form>
+                    @endif
                 </div>
             </div>
         @endforeach

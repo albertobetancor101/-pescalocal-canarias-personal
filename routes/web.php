@@ -11,6 +11,7 @@ use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CarritoController;
 
 Route::get('/', function () {
     return redirect('/miPortal');
@@ -94,6 +95,12 @@ Route::prefix('miPortal')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    // Práctica 5, bloque 1: documentos legales
+    Route::view('/aviso-legal', 'miPortal.legal.aviso')->name('legal.aviso');
+    Route::view('/privacidad', 'miPortal.legal.privacidad')->name('legal.privacidad');
+    Route::view('/cookies', 'miPortal.legal.cookies')->name('legal.cookies');
+    Route::view('/condiciones', 'miPortal.legal.condiciones')->name('legal.condiciones');
     Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
     Route::post('/registro', [RegistroController::class, 'store'])->name('registro.store');
 
@@ -136,5 +143,15 @@ Route::prefix('miPortal')->group(function () {
     // CLIENTE: sus compras
     Route::middleware(['auth', 'rol:cliente'])->group(function () {
         Route::get('/compras', [CompraController::class, 'index'])->name('compras.index');
+        
+    // Práctica 5, bloque 2: carrito de la compra (Alberto)
+    Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
+    Route::post('/carrito/anadir', [CarritoController::class, 'anadir'])->name('carrito.anadir');
+    Route::post('/carrito/quitar/{id}', [CarritoController::class, 'quitar'])->name('carrito.quitar');
+    Route::get('/carrito/confirmar', [CarritoController::class, 'confirmar'])->name('carrito.confirmar');
+    
+    // Práctica 5, bloque 3: pago con PayPal (Alberto)
+    Route::post('/carrito/pago', [CarritoController::class, 'crearPago'])->name('carrito.crearPago');
+    Route::post('/carrito/pago/{id}', [CarritoController::class, 'capturarPago'])->name('carrito.capturarPago');
     });
 });

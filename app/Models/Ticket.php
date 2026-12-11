@@ -13,7 +13,7 @@ class Ticket extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['id_vendedor', 'id_cliente', 'fecha'];
+    protected $fillable = ['id_vendedor', 'id_cliente', 'fecha', 'estado', 'metodo_pago', 'id_pago'];
 
     protected function casts(): array
     {
