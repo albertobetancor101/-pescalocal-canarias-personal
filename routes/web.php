@@ -5,6 +5,7 @@ use App\Http\Controllers\CompraController;
 use App\Http\Controllers\FacturaController;
 use App\Http\Controllers\FacturaRecibidaController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\Practica4ABController;
 use App\Http\Controllers\Practica4Controller;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\RegistroController;
@@ -12,7 +13,7 @@ use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/miPortal');
 });
 
 //Rutas Públicas
@@ -104,7 +105,12 @@ Route::prefix('miPortal')->group(function () {
 
     // Práctica 4, bloque 4 (RH): gráfico de lecturas con Chart.js
     Route::get('/practica4/graficos-rh', [Practica4Controller::class, 'graficosRH'])->name('practica4.graficos_rh');
-
+    
+    // Práctica 4 (AB - Alberto Betancor)
+    Route::get('/practica4/basico-ab', [Practica4ABController::class, 'basico'])->name('practica4.basico_ab');
+    Route::get('/practica4/sensores-ab', [Practica4ABController::class, 'sensores'])->name('practica4.sensores_ab');
+    Route::get('/practica4/graficos-ab', [Practica4ABController::class, 'graficos'])->name('practica4.graficos_ab');
+    
     // PRODUCTOR: sus facturas (create va antes que {pedido}) y sus productos
     Route::middleware(['auth', 'rol:productor'])->group(function () {
         Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');

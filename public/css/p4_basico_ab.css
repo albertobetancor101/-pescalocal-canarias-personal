@@ -1,0 +1,17 @@
+/* Práctica 4, Básico AB: textarea a la izquierda y controles a la derecha */
+.ab-rejilla {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 18px;
+}
+
+.ab-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ab-linea {
+    display: flex;
+    gap: 8px;
+}

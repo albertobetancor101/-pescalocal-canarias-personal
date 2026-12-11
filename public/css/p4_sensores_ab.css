@@ -1,0 +1,19 @@
+/* Práctica 4, Sensores AB */
+.ab-botones {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ab-botones button:disabled {
+    background: #b8cfd0;
+}
+
+#soloLocal {
+    width: auto;
+}
+
+#textarea {
+    width: 100%;
+    font-family: monospace;
+}

@@ -49,6 +49,9 @@
                         <li><a href="{{ route('practica4.basico_rh') }}">Básico RH</a></li>
                         <li><a href="{{ route('practica4.sensores_rh') }}">Sensores RH</a></li>
                         <li><a href="{{ route('practica4.graficos_rh') }}">Gráficos RH</a></li>
+                        <li><a href="{{ route('practica4.basico_ab') }}">Básico AB</a></li>
+                        <li><a href="{{ route('practica4.sensores_ab') }}">Sensores AB</a></li>
+                        <li><a href="{{ route('practica4.graficos_ab') }}">Gráficos AB</a></li>
                     </ul>
                 </li>
             </ul>
